@@ -1,0 +1,30 @@
+Welcome to the share wiki!
+定制麒麟服务器系统镜像-20261119
+1、 将官方通用iso文件上传麒麟服务器操作系统
+2、 挂载iso镜像文件到/mnt
+#mount  Kylin-Server-V10-SP3-2403-Release-20240426-x86_64.iso /mnt
+3、 新建一个目录存放镜像文件
+#mkdir /root/iso
+4、 拷贝镜像文件到/root/iso下
+#cp  -r /mnt  /root/iso
+5、 查看镜像文件，新建ksinstall目录存放ks文件（根据个人习惯，不创建ksinstall目录也行，就放当前目录）
+
+6、 将ks.cfg文件存放ksinstall目录下
+
+7、 编辑EFI/BOOT/grub.cfg文件，添加ks=hd:LABEL=Kylin-Server-10:/ksinstall/ks.cfg（该路径根据上面实际创建的目录填写）
+
+8、 编辑isolinux/isolinux.cfg文件，添加ks=hd:LABEL=Kylin-Server-10:/ksinstall/ks.cfg（该路径根据上面实际创建的目录填写）
+
+9、 在当前目录准备封装iso镜像
+
+10、 封装iso镜像
+封装iso前把manual目录删了，不然会报错，该目录存放的是pdf手册。
+
+x86_64架构：
+#mkisofs -v -U -J -R -T -m repoview -m boot.iso -b isolinux/isolinux.bin -c isolinux/boot.cat --no-emul-boot --boot-load-size 4 --boot-info-table -eltorito-alt-boot -e images/efiboot.img -no-emul-boot -V Kylin-Server-10 -o /root/Kylin-Server-V10-SP3-2403-Release-20261119-x86_64.iso .
+（注意最后有个点，代表当前目录）
+ 
+aarch64架构：
+#mkisofs -v -U -J -R -T -m repoview -eltorito-alt-boot -e images/efiboot.img -no-emul-boot -V "Kylin-Server-10" -o /root/Kylin-Server-V10-SP3-2403-Release-20261119-aarch64.iso .
+（注意最后有个点，代表当前目录）
+ks文件：
